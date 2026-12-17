@@ -276,9 +276,15 @@ fn write_to_log_file(line: &str) {
     }
 }
 
+fn local_timestamp() -> String {
+    jiff::Timestamp::now()
+        .to_zoned_datetime(jiff::tz::TimeZone::system())
+        .strftime("%Y-%m-%d %H:%M:%S")
+        .to_string()
+}
+
 pub fn app_log(msg: &str) {
-    let now = chrono::Local::now().format("%Y-%m-%d %H:%M:%S");
-    let line = format!("[{}] {}\n", now, msg);
+    let line = format!("[{}] {}\n", local_timestamp(), msg);
     write_to_log_file(&line);
 
     #[cfg(windows)]
@@ -286,8 +292,7 @@ pub fn app_log(msg: &str) {
 }
 
 pub fn app_error(msg: &str) {
-    let now = chrono::Local::now().format("%Y-%m-%d %H:%M:%S");
-    let line = format!("[{}] [ERROR] {}\n", now, msg);
+    let line = format!("[{}] [ERROR] {}\n", local_timestamp(), msg);
     write_to_log_file(&line);
 
     #[cfg(windows)]
@@ -788,7 +793,7 @@ async fn main() {
             let mut last_hist_record = Instant::now();
 
             loop {
-                let t = chrono::Utc::now().timestamp_millis().to_string();
+                let t = jiff::Timestamp::now().as_millisecond().to_string();
                 let nonce = format!("{}-{}", t, std::process::id());
                 let sign_data = format!("{}{}{}", config.token, t, nonce);
 

@@ -8,7 +8,7 @@ description = "High-contrast E-ink dashboard server for Kindle Paperwhite PC and
 [dependencies]
 axum = "0.8.9"
 base64 = "0.22"
-chrono = { version = "0.4.45", features = ["serde"] }
+jiff = "1"
 hmac = "0.12"
 local-ip-address = "0.6.13"
 nvml-wrapper = "0.13.0"
